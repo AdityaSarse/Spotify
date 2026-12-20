@@ -17,12 +17,14 @@ services:
       - soundwave
 
   backend:
+    image: adityasar/spotify-backend:latest
     build:
       context: ./Backend
     container_name: soundwave-backend
     restart: unless-stopped
     env_file:
-      - ./Backend/.env
+      - path: ./Backend/.env
+        required: false
     environment:
       NODE_ENV: production
       MONGODB_URI: mongodb://mongo:27017/Spotify2
@@ -35,6 +37,7 @@ services:
       - soundwave
 
   frontend:
+    image: adityasar/spotify-frontend:latest
     build:
       context: ./Frontend
     container_name: soundwave-frontend
