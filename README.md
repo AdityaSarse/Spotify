@@ -3,7 +3,7 @@
 </p>
  
 <h1 align="center">🎵 SoundWave</h1>
-
+ 
 <p align="center">
   A Full-Stack Spotify Inspired Music Streaming Platform
 </p> 
