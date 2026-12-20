@@ -1,7 +1,7 @@
 <p align="center">
   <img src="./banner.png" alt="SoundWave Banner" width="100%">
 </p>
-
+ 
 <h1 align="center">🎵 SoundWave</h1>
 
 <p align="center">
