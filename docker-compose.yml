@@ -1,0 +1,54 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: soundwave-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: Spotify2
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/27017'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - soundwave
+
+  backend:
+    build:
+      context: ./Backend
+    container_name: soundwave-backend
+    restart: unless-stopped
+    env_file:
+      - ./Backend/.env
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/Spotify2
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    networks:
+      - soundwave
+
+  frontend:
+    build:
+      context: ./Frontend
+    container_name: soundwave-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    networks:
+      - soundwave
+
+volumes:
+  mongo-data:
+
+networks:
+  soundwave:
+    driver: bridge
