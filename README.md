@@ -8,7 +8,7 @@
   A Full-Stack Spotify Inspired Music Streaming Platform
 </p> 
 
-<p align="center">
+<p align="center">    
   Stream Music • Create Playlists • Upload Songs • Discover Artists
 </p>
 
